@@ -36,10 +36,3 @@ def test_wallet_returns_404_when_no_events_before_block(client):
     response = client.get(f"/v4/ethereum/wallets/{ADDRESS}/", {"block": "1"})
 
     assert response.status_code == 404
-
-
-@pytest.mark.django_db
-def test_wallets_rejects_nul_character_in_search(client):
-    response = client.get("/v4/ethereum/wallets/", {"search": "a\x00b"})
-
-    assert response.status_code == 400

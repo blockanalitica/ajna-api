@@ -60,6 +60,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "ajna.middleware.RequestMetricsMiddleware",
     "ajna.middleware.HealthCheckMiddleware",
+    "ajna.middleware.RejectNulCharacterMiddleware",
     "django.middleware.cache.UpdateCacheMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
