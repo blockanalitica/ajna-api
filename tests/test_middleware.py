@@ -64,3 +64,19 @@ def test_recording_failure_does_not_fail_request(mocker):
     response = RequestMetricsMiddleware(lambda _: HttpResponse())(RequestFactory().get("/ping/"))
 
     assert response.status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("url", "params"),
+    [
+        ("/v4/ethereum/search/", {"search": "a\x00b"}),
+        ("/v2/ethereum/search/", {"search": "a\x00b"}),
+        ("/v4/ethereum/wallets/", {"search": "a\x00b"}),
+        ("/v4/ethereum/pools/", {"a\x00b": "1"}),
+        ("/v4/ethereum/pools/0x%00/", {}),
+    ],
+)
+def test_requests_with_nul_character_are_rejected(client, url, params):
+    response = client.get(url, params)
+
+    assert response.status_code == 400

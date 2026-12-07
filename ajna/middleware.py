@@ -2,7 +2,7 @@ import logging
 from contextlib import suppress
 from time import perf_counter
 
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.urls import Resolver404, resolve
 from django.utils.deprecation import MiddlewareMixin
 
@@ -17,6 +17,16 @@ class HealthCheckMiddleware(MiddlewareMixin):
     def process_request(self, request):
         if request.META["PATH_INFO"] == "/ping/":
             return HttpResponse("pong!")
+
+
+class RejectNulCharacterMiddleware(MiddlewareMixin):
+    def process_request(self, request):
+        values = [request.path_info]
+        for key, items in request.GET.lists():
+            values.append(key)
+            values.extend(items)
+        if any("\x00" in value for value in values):
+            return JsonResponse({"detail": "Invalid NUL character in request"}, status=400)
 
 
 class RequestMetricsMiddleware:

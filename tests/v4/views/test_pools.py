@@ -102,3 +102,11 @@ def test_auctions_active_order_by_unknown_field_does_not_error(client, pool, ord
     # `debt` is not part of the active auctions payload, so it is ignored
     # instead of producing an ambiguous ORDER BY column
     assert _get_uids(client, {"order": order}) == ["auction-1"]
+
+
+@pytest.mark.django_db
+def test_pools_uses_default_days_ago_when_empty(client):
+    response = client.get("/v4/ethereum/pools/", {"days_ago": ""})
+
+    assert response.status_code == 200
+    assert response.json()["results"] == []

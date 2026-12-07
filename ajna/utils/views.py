@@ -261,7 +261,7 @@ class DaysAgoMixin:
     days_ago_dt = None
 
     def _handle_days_ago(self, request):
-        days_ago = request.GET.get("days_ago", self.days_ago_default)
+        days_ago = request.GET.get("days_ago") or self.days_ago_default
         if days_ago:
             try:
                 self.days_ago = int(days_ago)
