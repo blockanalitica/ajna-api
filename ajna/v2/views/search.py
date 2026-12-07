@@ -2,7 +2,7 @@ from rest_framework import status
 from rest_framework.response import Response
 
 from ajna.utils.db import fetch_all
-from ajna.utils.views import BaseChainView
+from ajna.utils.views import BaseChainView, get_search_param
 
 
 class SearchView(BaseChainView):
@@ -90,7 +90,7 @@ class SearchView(BaseChainView):
         return tokens
 
     def get(self, request):
-        search_term = request.GET.get("search", "")
+        search_term = get_search_param(request)
         search_term = f"%{search_term}%"
 
         pools = self._get_pools(search_term)

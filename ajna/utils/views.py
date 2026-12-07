@@ -143,7 +143,7 @@ class RawSQLPaginatedApiView(APIView):
         raise NotImplementedError
 
     def get_search_filters(self, request):
-        search = request.query_params.get("search")
+        search = get_search_param(request)
         filters = []
         if search and self.search_fields:
             for field in self.search_fields:
@@ -253,6 +253,13 @@ def get_block_param(request):
     return block
 
 
+def get_search_param(request):
+    search = request.GET.get("search", "")
+    if "\x00" in search:
+        raise ValidationError("Wrong value for search")
+    return search
+
+
 class DaysAgoMixin:
     days_ago = None
     days_ago_default = None
@@ -261,7 +268,7 @@ class DaysAgoMixin:
     days_ago_dt = None
 
     def _handle_days_ago(self, request):
-        days_ago = request.GET.get("days_ago", self.days_ago_default)
+        days_ago = request.GET.get("days_ago") or self.days_ago_default
         if days_ago:
             try:
                 self.days_ago = int(days_ago)
