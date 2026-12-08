@@ -75,7 +75,7 @@ class PoolSnapshot(PoolBase):
     address = models.CharField(max_length=42, db_index=True)
     collateral_token_price = models.DecimalField(max_digits=32, decimal_places=18, null=True)
     quote_token_price = models.DecimalField(max_digits=32, decimal_places=18, null=True)
-    collateralization = models.DecimalField(max_digits=32, decimal_places=18, null=True)
+    collateralization = models.DecimalField(max_digits=40, decimal_places=18, null=True)
 
     def __str__(self):
         return self.address
