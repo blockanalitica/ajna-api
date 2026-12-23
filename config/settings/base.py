@@ -135,7 +135,6 @@ CELERY_IMPORTS = [
     "ajna.v4.gnosis.tasks",
     # "ajna.v4.rari.tasks",
     "ajna.v4.avalanche.tasks",
-    "ajna.v4.linea.tasks",
     "ajna.v4.hemi.tasks",
 ]
 
