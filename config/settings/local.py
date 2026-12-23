@@ -17,8 +17,6 @@ CELERY_TASK_ALWAYS_EAGER = True
 
 SHELL_PLUS_IMPORTS = []
 
-CACHE_MIDDLEWARE_SECONDS = 0
-
 
 def _show_toolbar(request):
     return True
