@@ -107,10 +107,7 @@ DATABASES = {
 
 
 # Celery configuration options
-CELERY_BROKER_URL = "redis://{}:{}/1".format(
-    env("AJNA_REDIS_HOST", default=None),
-    env("AJNA_REDIS_PORT", default="6379"),
-)
+CELERY_BROKER_URL = "redis://{}:6379/1".format(env("AJNA_REDIS_HOST", default=None))
 CELERY_TASK_DEFAULT_QUEUE = "default"
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TASK_TIME_LIMIT = 10 * 60
@@ -258,11 +255,7 @@ LOGGING = {
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://{}:{}/{}".format(
-            env("AJNA_REDIS_HOST", default=None),
-            env("AJNA_REDIS_PORT", default="6379"),
-            env("AJNA_REDIS_DB", default="0"),
-        ),
+        "LOCATION": "redis://{}:6379/1".format(env("AJNA_REDIS_HOST", default=None)),
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
             "PARSER_CLASS": "redis.connection._HiredisParser",
